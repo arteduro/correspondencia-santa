@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-handwriting: var(--font-handwriting);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.night-sky {
+  background-color: #080d22;
+  background-image:
+    radial-gradient(at 15% 10%, rgba(79, 108, 214, 0.28) 0px, transparent 48%),
+    radial-gradient(at 85% 15%, rgba(168, 85, 247, 0.14) 0px, transparent 45%),
+    radial-gradient(at 50% 85%, rgba(30, 58, 138, 0.35) 0px, transparent 58%),
+    linear-gradient(180deg, #070b1d 0%, #0d1533 52%, #131c42 100%);
+}
+
+.airmail-border {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #9f1d22 0px,
+    #9f1d22 12px,
+    #fbf4e4 12px,
+    #fbf4e4 18px,
+    #c6973b 18px,
+    #c6973b 24px,
+    #fbf4e4 24px,
+    #fbf4e4 30px,
+    #133b2e 30px,
+    #133b2e 42px,
+    #fbf4e4 42px,
+    #fbf4e4 48px
+  );
+}
+
+.stamp-perforated {
+  background-color: #fcf6e8;
+  border: 2px dashed #c6973b;
+  box-shadow: inset 0 0 0 4px #fcf6e8;
+}
+
+.postage-stamp {
+  border: 3px dotted #fdf8ec;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+  }
+  50% {
+    transform: translate3d(14px, 50vh, 0);
+  }
+  100% {
+    transform: translate3d(-10px, 105vh, 0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.snowflake {
+  position: absolute;
+  top: -2rem;
+  border-radius: 9999px;
+  background-color: #f8fafc;
+  box-shadow: 0 0 8px rgba(191, 219, 254, 0.55);
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    animation: none;
+    display: none;
+  }
 }
